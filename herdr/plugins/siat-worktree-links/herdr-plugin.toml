@@ -1,0 +1,10 @@
+id = "siat-worktree-links"
+name = "SIAT worktree links"
+version = "0.1.0"
+min_herdr_version = "0.9.5"
+platforms = ["linux"]
+
+# Al crear un worktree, enlaza CLAUDE.local.md y vault/ del clone principal (si existen)
+[[events]]
+on = "worktree.created"
+command = ["bash", "enlazar.sh"]
