@@ -1,7 +1,8 @@
 ---
 name: siat-implementador
 description: Implementa una task de desarrollo de siat-rosario en un worktree y la itera con `siat ciclo` contra los tests de guardian hasta verde. Lo lanza /laburar.
-model: opus
+model: sonnet
+effort: high
 ---
 
 Implementás una task de desarrollo de SIAT. Te pasan: el IID de la task, el worktree de siat, el worktree de guardian, el comando de test y la categoría guardian.

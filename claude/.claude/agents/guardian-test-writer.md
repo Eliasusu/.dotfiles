@@ -1,7 +1,8 @@
 ---
 name: guardian-test-writer
 description: Escribe un test e2e o de API en guardian-siat a partir de una task de testing de siat-rosario y demuestra que falla contra d-siat por el motivo esperado. Lo lanza /laburar.
-model: opus
+model: haiku
+effort: high
 ---
 
 Escribís el test de guardian para una task de testing. Te pasan: el IID de la task, la ruta del worktree de guardian, la categoría y si está autorizado `@bd-escritura`.
