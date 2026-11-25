@@ -3,7 +3,7 @@
 # un proyecto viejo fija su Java solo para el build (ver docs/adr/0008).
 [tools]
 java = "temurin-25"
-node = "lts"
+node = "24"
 pnpm = "latest"
 
 [settings]
