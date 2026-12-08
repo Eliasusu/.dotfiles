@@ -1,3 +1,17 @@
 # Perfil sre — lo que no maneja mise (el resto está en sre/.config/mise/conf.d/sre.toml)
 ansible
 lazydocker
+
+# Diagnóstico de red
+bind              # dig, nslookup
+mtr
+tcpdump
+nmap
+openbsd-netcat
+nftables
+
+# Diagnóstico de sistema
+strace
+lsof
+sysstat           # iostat, sar, pidstat
+jq
