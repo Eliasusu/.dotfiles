@@ -32,11 +32,22 @@ Cualquier escalada de un subagente (cree que el test está mal, llegó al tope d
 
 Invocá los skills `grilling` y `domain-modeling` sobre la issue. Además de lo funcional, el árbol tiene que cerrar la rama **Verificación**: test nuevo (UI o API, categoría guardian), test existente a reusar (ID), o sin test y por qué; y si el test necesita sembrar datos (`@bd-escritura`).
 
-Completo cuando la frontera está vacía y el usuario confirmó el entendimiento compartido. Volcá las decisiones en `## Decisiones`.
+**Evidencia obligatoria.** El usuario revisa a mano esta etapa, así que nada se afirma sin mostrar de dónde sale. Antes de cada ronda, explorá el código (subagente `Explore` o lectura directa) y en cada pregunta, recomendación o explicación incluí:
+
+- **Referencias**: `ruta:línea` de lo que sustenta la afirmación: el bloque que valida la regla de negocio, el `if`/query/constante que la decide, el test o la nota del vault que la menciona. Citá el fragmento corto cuando la línea sola no alcance.
+- **Camino del código**: el recorrido del flujo, de punta a punta, con una referencia por salto. Por ejemplo `PagoAction.pagar` (`ruta:l`) → `PagoService` → `PagoManager.validar` (`ruta:l`) → DAO/tabla. Marcá dónde se bifurca y qué pasa en cada rama.
+- **Patrón y fundamento**: qué convención, ADR, `.claude/rules/` o precedente del repo seguís para la recomendación (con referencia a un caso existente que lo haga igual), y qué alternativa descartaste y por qué.
+- **Certeza**: cada hecho va marcado como `verificado` (lo leí en el código, con referencia) o `inferido` (lo deduzco; decí de qué). Si no encontraste algo, escribí "no lo encontré" y dónde buscaste. Nunca rellenes con suposiciones.
+
+Reglas de la búsqueda: `grep --binary-files=text` siempre (hay `.java` en ISO-8859-1 y el grep plano los saltea en silencio); una conclusión del tipo "no hay otros callers" o "es la única validación" solo vale con esa búsqueda hecha y citada.
+
+Si una recomendación no tiene referencia que la respalde, no la ofrezcas como hecho: preguntala como decisión y decí qué te falta verificar.
+
+Completo cuando la frontera está vacía y el usuario confirmó el entendimiento compartido. Volcá las decisiones en `## Decisiones`, cada una con sus referencias y su camino de código, para que la spec y el review las puedan chequear sin repetir la exploración.
 
 ### 2. Spec
 
-Leé `/home/epalami0/.claude/skills/to-spec/SKILL.md` y escribí la spec con su template en `## Spec` (sin publicarla: va a las tasks). Incluí la sección `## Verificación` con lo decidido.
+Leé `/home/epalami0/.claude/skills/to-spec/SKILL.md` y escribí la spec con su template en `## Spec` (sin publicarla: va a las tasks). Incluí la sección `## Verificación` con lo decidido. Conservá en la spec las referencias `ruta:línea` de `## Decisiones` donde la regla o el flujo las necesiten, para que el implementador y el review no tengan que redescubrirlas.
 
 ### 3. Tasks hijas
 

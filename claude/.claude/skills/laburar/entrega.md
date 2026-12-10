@@ -19,6 +19,8 @@ mr_guardian:
 
 ## Decisiones
 
+<!-- cada decisión: qué se decidió, referencias ruta:línea, camino del código, patrón aplicado, verificado/inferido -->
+
 ## Spec
 
 ## Test (guardian)
