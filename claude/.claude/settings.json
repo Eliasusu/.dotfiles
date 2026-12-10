@@ -1,13 +1,9 @@
 {
   "permissions": {
     "deny": [
-      "Bash(git commit*)",
-      "Bash(git push*)",
       "Bash(git tag -a*)",
       "Bash(git tag -s*)",
       "Bash(git push --tags*)",
-      "Bash(gh pr create*)",
-      "Bash(glab mr create*)",
       "Read(//home/epalami0/Workspace/muni/siat/tomcat/**/catalina.properties)",
       "Read(//home/epalami0/.dotfiles-private/tomcat/sqlhosts)",
       "Read(//home/epalami0/git/proyecto-guardian/guardian-siat/.env)",
@@ -22,6 +18,7 @@
       "Bash(sed * *.env*)"
     ]
   },
+  "model": "sonnet",
   "hooks": {
     "SessionStart": [
       {
@@ -44,6 +41,18 @@
           }
         ]
       }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I \"$HOME/.claude/hooks/guard-git.py\"",
+            "timeout": 10
+          }
+        ]
+      }
     ]
   },
   "worktree": {
@@ -52,11 +61,13 @@
   "modelSettings": {
     "claude-sonnet-5": {
       "effortLevel": "high"
+    },
+    "claude-sonnet-5-5": {
+      "autoCompactWindow": 200000
     }
   },
   "theme": "dark",
   "verbose": false,
   "autoScrollEnabled": false,
-  "agentPushNotifEnabled": true,
-  "model": "opus"
+  "agentPushNotifEnabled": true
 }

@@ -1,12 +1,12 @@
 ---
 name: laburar
-description: Lleva una issue asignada de SIAT de punta a punta: grilling, spec, tasks hijas, test en guardian, implementación con loop contra Tomcat local, review y entrega lista para `entregar-mr`.
+description: Lleva una issue asignada de SIAT de punta a punta: grilling, spec, tasks hijas, test en guardian, implementación con loop contra Tomcat local, review, commits y MRs hacia develop (siat) y master (guardian), y frena a la espera de tu review.
 disable-model-invocation: true
 ---
 
 # /laburar <n>
 
-`<n>` es la issue padre de `externos/siat/siat-rosario`. Vos (sesión principal) sos el **orquestador**: conversás con el usuario, delegás el test y la implementación a subagentes, y llevás el estado en el **archivo de entrega**. El usuario ya está parado en un worktree de siat (herdr) con la rama de la issue.
+`<n>` es la issue padre de `externos/siat/siat-rosario`. Vos (sesión principal) sos el **orquestador**: conversás con el usuario, delegás el test y la implementación a subagentes, entregás (commits y MRs) vos mismo, y llevás el estado en el **archivo de entrega**. El usuario ya está parado en un worktree de siat (herdr) con la rama de la issue.
 
 ## Archivo de entrega: el estado
 
@@ -14,7 +14,7 @@ disable-model-invocation: true
 
 - `etapa:` en el frontmatter dice dónde retomar. Al arrancar, si el archivo existe, leelo entero y seguí desde esa etapa sin rehacer las anteriores.
 - Actualizalo al cerrar cada etapa (frontmatter y la sección correspondiente), antes de pasar a la siguiente.
-- Etapas, en orden: `grilling` → `spec` → `tasks` → `test` → `implementacion` → `review` → `salida` → `lista`. Sin test (decidido en el grilling), `test` se saltea.
+- Etapas, en orden: `grilling` → `spec` → `tasks` → `test` → `implementacion` → `review` → `entrega` → `entregada`. Sin test (decidido en el grilling), `test` se saltea.
 
 ## Escalada
 
@@ -79,14 +79,22 @@ Invocá `code-review` con punto fijo `origin/develop` (merge-base) y la task de 
 - `important`: continuá al implementador (SendMessage) para que los corrija y corra otro ciclo completo. Repetí el review hasta que no queden `important`.
 - `nit`: listalos en `## Nits` para que decida el usuario. No los corrijas.
 
-### 7. Salida
+### 7. Entrega
 
-1. Escribí en la entrega, siguiendo el formato del template (lo parsea `entregar-mr`):
+El orquestador commitea, pushea y abre los MRs él mismo. Los merges los hace siempre el usuario.
+
+1. Escribí en la entrega (queda como registro; ya no lo parsea ningún script):
    - Mensaje de commit siat: `feat(#<task_dev>): <descripción>` (o `fix`, `refactor`… según corresponda).
    - Mensaje de commit guardian: `test(siat-rosario#<task_test>): <descripción>`.
    - Body del MR de siat con el skill `mr-summary`, terminando en `Related to #<n>` y `Closes #<task_dev>`, y la línea `MR guardian: {{MR_GUARDIAN}}`.
    - Body del MR de guardian con el template de `<wt-guardian>/.agents/skills/pr/SKILL.md`, terminando en `Related to externos/siat/siat-rosario#<n>`, `Closes externos/siat/siat-rosario#<task_test>`, la línea `MR siat: {{MR_SIAT}}` y: **Mergear después de que el MR de siat esté desplegado en d-siat.**
    - Sin firmas ni coautoría en ningún lado.
-2. En la nota de la issue del vault, **agregá** (sin reescribir lo existente) en `## Salida` el link a la entrega y las tasks, y en `## Escenario E2E` el test y su ID.
-3. `siat stop agente`.
-4. `etapa: lista`. Decile al usuario que revise los dos working trees y la entrega, y que corra `! entregar-mr <n>`.
+2. Precondiciones, en cada worktree (siat y guardian; guardian solo si hay test): la rama no es `develop`, `master` ni `release/*` y `git status` muestra solo los cambios esperados. Si no, frená y escalá.
+3. Escribí cada mensaje y cada body **completos** en archivos del scratchpad. No los parsees ni los recortes por headings: los bodies llevan `##` adentro.
+4. **Siat**: commits (uno por defecto; varios solo si hay cambios que se explican por separado) con `git commit -F <archivo>`, y `git push -u origin <rama>`. Si falla el hook de encoding, corregí y hacé un commit nuevo: nunca `--amend`. Después `glab mr create --source-branch <rama> --target-branch develop --title "<primera línea del commit>" --description "$(cat <body>)" --yes`.
+5. **Verificá la description**: `glab mr view <iid> -F json` y compará que `description` no esté vacía ni truncada respecto del body. Si lo está, corregila con `glab api -X PUT "projects/:fullpath/merge_requests/<iid>" -F description=@<body>` y verificá de nuevo. Si tampoco anda, escalá: no sigas con la description vacía.
+6. **Guardian** (si hay test): mismo procedimiento, con `{{MR_SIAT}}` ya reemplazado por la URL del MR de siat, `--target-branch master` y la misma verificación de description. Después reemplazá `{{MR_GUARDIAN}}` en el body de siat y actualizá la description del MR de siat (mismo método que el punto 5, verificando). Sin test, borrá la línea `MR guardian`.
+7. Guardá `mr_siat` y `mr_guardian` en el frontmatter.
+8. En la nota de la issue del vault, **agregá** (sin reescribir lo existente) en `## Salida` el link a la entrega, las tasks y los MRs, y en `## Escenario E2E` el test y su ID.
+9. `siat stop agente`.
+10. `etapa: entregada`. Frená y decile al usuario que revise los dos MRs. No mergees, no apruebes y no commitees nada más salvo que te lo pida.
