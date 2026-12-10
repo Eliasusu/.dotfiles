@@ -1,6 +1,9 @@
 // Zed settings — gestionado por el repo dotfiles
 // `zed: open default settings` muestra todas las opciones
 {
+  "debugger": {
+    "dock": "bottom"
+  },
   "show_signature_help_after_edits": false,
   "always_treat_brackets_as_autoclosed": false,
   "colorize_brackets": true,
@@ -27,7 +30,7 @@
   "theme": {
     "mode": "dark",
     "light": "One Light",
-    "dark": "Tokyo Night"
+    "dark": "Tokyo Night Storm"
   },
   "auto_install_extensions": {
     "tokyo-night": true,
