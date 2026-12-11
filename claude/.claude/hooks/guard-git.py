@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""PreToolUse(Bash): bloquea commit/push en develop/master/release/* y push --force.
+"""PreToolUse(Bash): bloquea commit/push en main/develop/master/release/* y push --force.
 Exit 2 + stderr = comando rechazado, Claude ve el motivo."""
 import json, re, shlex, subprocess, sys
 
-PROTEGIDAS = re.compile(r"^(develop|master|release/.+)$")
+PROTEGIDAS = re.compile(r"^(main|develop|master|release/.+)$")
 
 def bloquear(msg):
     print(f"guard-git: {msg}", file=sys.stderr)
